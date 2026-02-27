@@ -1,0 +1,11 @@
+# -----------------------------------------------------------------------------
+#- Leds example for the iCEstick board
+#- Constraint file (.pcf)
+# -----------------------------------------------------------------------------
+# --  Pinout: https://github.com/Obijuan/open-fpga-verilog-tutorial/blob/master/tutorial/doc/images/icestick_pinout.png
+# --  Guide: https://github.com/Obijuan/open-fpga-verilog-tutorial/blob/master/tutorial/doc/icestickusermanual.pdf
+
+set_io  led0  99
+set_io  -pullup yes pmod0  78
+set_io  -pullup yes pmod1  79
+set_io  clk   21

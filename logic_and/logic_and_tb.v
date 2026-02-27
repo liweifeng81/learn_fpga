@@ -1,3 +1,4 @@
+// `timescale <time_unit> / <time_precision>
 `default_nettype none `timescale 100 ns / 10 ns
 
 module logic_and_tb();
@@ -8,12 +9,12 @@ module logic_and_tb();
     wire led0;
 
     always begin
-        #0.5
+        #0.5 // 0.5 means 0.5 * time_unit
         pmod1 = ~pmod1;
         clk = ~clk;
     end
     always begin
-        #1
+        #1 // 1 means 1 * time_unit
         pmod0 = ~pmod0; 
     end
 
@@ -33,6 +34,7 @@ module logic_and_tb();
     initial begin
         //$dumpfile("logic_and_trb.vcd");
         $dumpvars(0, logic_and_tb);
+        //100 is the display span. means 100 * time_unit=10 us
       #100 $display("done");
         $finish;
     end
